@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Jenkins Deployed Site</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #e94560;
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            color: #e94560;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: #e94560; }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 60px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, #e94560, #0f3460);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e94560;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            padding: 40px 20px 80px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 32px 28px;
+            width: 260px;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #e94560;
+        }
+
+        .card .icon { font-size: 2.4rem; margin-bottom: 14px; }
+        .card h3 { margin-bottom: 10px; color: #e94560; }
+        .card p { font-size: 0.9rem; color: #aaa; line-height: 1.6; }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            background: #1a1a2e;
+            color: #555;
+            font-size: 0.85rem;
+            border-top: 1px solid #2a2a4a;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚙ DevOps Site</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Deployed with Jenkins</h2>
+    <p>This static website was automatically deployed to an Apache web server using a Jenkins CI/CD Pipeline running on Rocky Linux.</p>
+    <span class="badge">🚀 Pipeline Success</span>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <div class="icon">🔧</div>
+        <h3>Jenkins</h3>
+        <p>Automated the build and deployment process using a Groovy Jenkinsfile pipeline.</p>
+    </div>
+    <div class="card">
+        <div class="icon">🐧</div>
+        <h3>Rocky Linux</h3>
+        <p>Hosted on a Rocky Linux virtual machine with Apache httpd as the web server.</p>
+    </div>
+    <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Apache httpd</h3>
+        <p>Files served from <code>/var/www/html/</code> via the httpd service.</p>
+    </div>
+</section>
+
+<footer>
+    <p>Deployed via Jenkins Pipeline &mdash; Rocky Linux VM &mdash; Apache httpd</p>
+</footer>
+
+</body>
+</html>
