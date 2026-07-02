@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - My Jenkins Deployed Site</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #e94560;
+        }
+
+        header h1 { font-size: 1.6rem; color: #e94560; letter-spacing: 2px; }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: #e94560; }
+
+        .content {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .content h2 {
+            font-size: 2.2rem;
+            color: #e94560;
+            margin-bottom: 12px;
+        }
+
+        .content p {
+            color: #aaa;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        form {
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 36px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            background: #0f0f1a;
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+
+        textarea { height: 120px; resize: vertical; }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: background 0.2s;
+        }
+
+        button:hover { background: #c73652; }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            background: #1a1a2e;
+            color: #555;
+            font-size: 0.85rem;
+            border-top: 1px solid #2a2a4a;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚙ DevOps Site</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<div class="content">
+    <h2>Contact</h2>
+    <p>This is a static demo page deployed automatically via a Jenkins CI/CD pipeline on Rocky Linux.</p>
+
+    <form onsubmit="event.preventDefault(); alert('Form submitted! (static demo)')">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="your@email.com">
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Write something..."></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+</div>
+
+<footer>
+    <p>Deployed via Jenkins Pipeline &mdash; Rocky Linux VM &mdash; Apache httpd</p>
+</footer>
+
+</body>
+</html>
