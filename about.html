@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - My Jenkins Deployed Site</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #e94560;
+        }
+
+        header h1 { font-size: 1.6rem; color: #e94560; letter-spacing: 2px; }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: #e94560; }
+
+        .content {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 0 24px;
+        }
+
+        .content h2 {
+            font-size: 2.2rem;
+            color: #e94560;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .steps {
+            margin-top: 40px;
+            counter-reset: step;
+        }
+
+        .step {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 28px;
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 10px;
+            padding: 20px 24px;
+        }
+
+        .step-num {
+            background: #e94560;
+            color: white;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .step-text h4 { margin-bottom: 6px; color: #fff; }
+        .step-text p { margin: 0; font-size: 0.9rem; }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            background: #1a1a2e;
+            color: #555;
+            font-size: 0.85rem;
+            border-top: 1px solid #2a2a4a;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚙ DevOps Site</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<div class="content">
+    <h2>About This Project</h2>
+    <p>This website was created as part of a DevOps lab exercise. The goal was to set up a full CI/CD pipeline using Jenkins on a Rocky Linux virtual machine and automatically deploy a static HTML website to an Apache web server.</p>
+    <p>The pipeline pulls source code from a Git repository, installs and configures Apache httpd, and copies the HTML files to the web root — all automatically.</p>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">
+                <h4>Install Jenkins</h4>
+                <p>Jenkins was installed on a Rocky Linux VM using the official Jenkins YUM repository and Java 11 OpenJDK.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">
+                <h4>Create a Pipeline</h4>
+                <p>A Groovy Jenkinsfile was written defining Build, Test, and Deploy stages to automate the workflow.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">
+                <h4>Deploy to Apache</h4>
+                <p>Jenkins clones this Git repository and copies the HTML files to <code>/var/www/html/</code> served by Apache httpd.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Deployed via Jenkins Pipeline &mdash; Rocky Linux VM &mdash; Apache httpd</p>
+</footer>
+
+</body>
+</html>
